@@ -27,7 +27,7 @@ Syrup Pay의 실행 구조와 workflow를 간단하게 설명합니다.
 
 시럽페이는 결제시 가맹점과 거래인증및 거래승인 단계를 거쳐 결제를 진행합니다. 
 ### Step1) 거래인증 (1-1, 1-2 단계)
-* 먼저 가맹점에서 거래승인 요청을 하려면 Syrup Pay Client Library에 거래 인증을 위한 Token(mctTAToken)값을 전달해 야 합니다. 이를 위해 가맹점 Client는 가맹점 서버에게 Token 생성을 요청합니다 (1-1), 
+* 먼저 가맹점에서 거래승인 요청을 하려면 Syrup Pay Client Library에 거래 인증을 위한 Token값을 전달해 야 합니다. 이를 위해 가맹점 Client는 가맹점 서버에게 Token 생성을 요청합니다 (1-1), 
 * 가맹점에서는 거래승인을 위한 Token을 생성하는데, Syrup Pay와의 Single-Sign-On 위해서는 Syrup Pay에게 자격증명 발행을 요청합니다. (1-2). 가맹점 서버는 거래 승인을 위한 Token값을 생성하여 가맹점 Client에 전달합니다.  
 * 가맹점 Client는 Syrup Pay Client Library에게 거래 승인요청을 하게 되면 Syrup Pay에서 적절한 UI를 Display하고 사용자가 PIN입력하여 거래 승인을 수행하면 거래인증 결과를 가맹점 Client에 전달합니다.
 
@@ -47,11 +47,11 @@ Syrup Pay는 Web 기반의 Javascript Library 또는 Native SDK (Android, iOS)�
 Syrup Pay로 결제를 수행하기 위해 가맹점에서 수행해야될 Task는 다음과 같습니다.
 
 1. Syrup Pay로 부터 가맹점 ID 및 Secret을 부여 받고 서버정보를 Syrup Pay에 전달합니다.
-1. (Server) 가맹점 Client에서 Syrup Pay결제시 요청하는 거래인증 Token 전달 API를 개발합니다.
+1. (Server) 가맹점 Client에서 Syrup Pay결제시 요청하는 가맹점 Token 전달 API를 개발합니다.
 1. (Server)거래 인증을 위해 가맹점 거래인증 Token을 생성기능을 개발합니다.
- * 가맹점 거래인증 Token(mctTAToken)의 규격은 본 규격서에 기술되어 있습니다.
+ * 가맹점 Token의 규격은 본 규격서에 기술되어 있습니다.
  * Syrup Pay와 Single-Sign-On 기능을 적용하려면 Syrup Pay 인증서버와 기 가입회원 확인 및 자격증명 발행요청 API를 개발하여 개맹점 사용자별 SSO Credential을 발급 받습니다.
-1. (Client) 가맹점 서버로 부터 가맹점 거래인증 Token(mctTAToken)을 넘겨받아 시럽페이 거래인증 요청 API를 호출하여 Syrup Pay 결제 Page를 띄웁니다.
+1. (Client) 가맹점 서버로 부터 가맹점 거래인증 Token을 넘겨받아 시럽페이 거래인증 요청 API를 호출하여 Syrup Pay 결제 Page를 띄웁니다.
  * Syrup Pay의 결제 Page는 팝업 형태 또는 Page 전환형태로 띄울 수 있습니다. 일반적으로 PC환경에서는 팝업형태, Mobile에서는 Page 전환형태가 권장됩니다. 팝업형태의 API는 여기, Page 전환형태의 API는 여기를 참고 하세요.
 1. (Client, Server) Syrup Pay 결제 Page에서 사용자가 유효한 PIN을 입력하면 Syrup Pay에서 거래인증 결과를 가맹점 Client로 전달합니다. 가맹점 Client는 해당 값을 이용하여 가맹점 서버에게 거래 승인 요청을 해야 합니다. 
  * 가맹점 Server는 거래 승인 요청 API를 개발해야 합니다. (본 규격서에서 정의하지 않습니다.)
@@ -65,11 +65,11 @@ Syrup Pay로 회원 가입만 별도로 수행하기 위해서는 다음과 같�
 (Editor’s Note: 4.1의 결제 진행과정에서도 Syrup Pay회원이 아닌경우 회원가입을 수행할 수 있습니다. 따라서, 가망점에서 Syrup Pay 회원가입을 위한 별도의 링크를 제공할 때만 아래 내용을 개발하시면 됩니다.)
 
 1. Syrup Pay로 부터 가맹점 ID 및 Secret을 부여 받고 서버정보를 Syrup Pay에 전달합니다.
-1. (Server) 가맹점 Client에서 Syrup Pay결제시 요청하는 가맹점 접속 Token 전달 API를 개발합니다.
+1. (Server) 가맹점 Client에서 Syrup Pay결제시 요청하는 가맹점 Token 전달 API를 개발합니다.
 1. (Server)거래 인증을 위해 가맹점 거래인증 Token을 생성기능을 개발합니다.
- * 가맹점 접속 Token(mctAccToken)의 규격은 본 규격서에 기술되어 있습니다.
-1. (Client) 가맹점 서버로 부터 가맹점 접속 Token(mctAccToken)을 넘겨받아 시럽페이 회원가입 요청 API를 호출합니다.
- *Syrup Pay의 회원가입 Page는 팝업 형태 또는 Page 전환형태로 띄울 수 있습니다. 일반적으로 PC환경에서는 팝업형태, Mobile에서는 Page 전환형태가 권장됩니다. 팝업형태의 API는 여기, Page 전환형태의 API는 여기를 참고 하세요.
+ * 가맹점 Token의 규격은 본 규격서에 기술되어 있습니다.
+1. (Client) 가맹점 서버로 부터 가맹점 oken을 넘겨받아 시럽페이 회원가입 요청 API를 호출합니다.
+ * Syrup Pay의 회원가입 Page는 팝업 형태 또는 Page 전환형태로 띄울 수 있습니다. 일반적으로 PC환경에서는 팝업형태, Mobile에서는 Page 전환형태가 권장됩니다. 팝업형태의 API는 여기, Page 전환형태의 API는 여기를 참고 하세요.
 1. (Client, Server) Syrup Pay 회원가입에 대한 결과를 넘겨 받으면 Client에서는 적절한 UI(회원가입 완료 축하 Message 등)처리를 수행합니다.
 
 # Security Requirements
