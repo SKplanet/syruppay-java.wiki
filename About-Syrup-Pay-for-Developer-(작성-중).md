@@ -49,36 +49,50 @@ Syrup Pay로 결제를 수행하기 위해 가맹점에서 수행해야될 Task�
 
 1. Syrup Pay로 부터 가맹점 ID 및 Secret을 부여 받고 서버정보를 Syrup Pay에 전달합니다.
  * 가맹점 ID : sample_id, 가맹점 Secret : WXpUuHbArT8G0aAyobieCQ4x9cxWH3cE
-1. (Server) 가맹점 Client에서 Syrup Pay 결제 시 요청하는 가맹점 Token 전달 API를 개발합니다.
-``` javascript
-// Javascript Sample
-function pay(token, returnUrl) {
-    skplanet.syruppay.getPaymentAuth(token, returnUrl, getPaymentAuthSuccessHandler, getPaymentAuthFailureHandler );
-}
-```
-1. (Server)거래 인증을 위해 가맹점 거래인증 Token을 생성기능을 개발합니다.
+
+2. (Server)거래 인증을 위해 가맹점 거래인증 Token을 생성합니다.
  * 가맹점 Token의 규격은 본 규격서에 기술되어 있습니다.
  * Syrup Pay와 Single-Sign-On 기능을 적용하려면 Syrup Pay 인증서버와 기 가입회원 확인 및 자격증명 발행요청 API를 개발하여 개맹점 사용자별 SSO Credential을 발급 받습니다.
-1. (Client) 가맹점 서버로 부터 가맹점 거래인증 Token을 넘겨받아 시럽페이 거래인증 요청 API를 호출하여 Syrup Pay 결제 Page를 띄웁니다.
- * Syrup Pay의 결제 Page는 팝업 형태 또는 Page 전환형태로 띄울 수 있습니다. 일반적으로 PC환경에서는 팝업형태, Mobile에서는 Page 전환형태가 권장됩니다. 팝업형태의 API는 여기, Page 전환형태의 API는 여기를 참고 하세요.
-1. (Client, Server) Syrup Pay 결제 Page에서 사용자가 유효한 PIN을 입력하면 Syrup Pay에서 거래인증 결과를 가맹점 Client로 전달합니다. 가맹점 Client는 해당 값을 이용하여 가맹점 서버에게 거래 승인 요청을 해야 합니다. 
+
+3. (Client) 가맹점 서버로 부터 가맹점 거래인증 Token을 넘겨받아 시럽페이 거래인증 요청 API를 호출하여 Syrup Pay 결제 Page를 띄웁니다.
+ * Syrup Pay의 결제 Page는 팝업 형태 또는 Page 전환형태로 띄울 수 있습니다. 일반적으로 PC환경에서는 팝업형태, Mobile에서는 Page 전환형태가 권장됩니다. 
+팝업형태의 API
+``` javascript
+function pay(token, returnUrl) {
+    skplanet.syruppay.getPaymentAuth(token, returnUrl, paymentSuccessCallback, paymentFailureCallback );
+}
+```
+Page 전환형태의 API
+``` javascript
+function pay(token, returnUrl) {
+    skplanet.syruppay.getPaymentAuth(token, returnUrl, paymentSuccessCallback, paymentFailureCallback );
+}
+```
+
+4. (Client, Server) Syrup Pay 결제 Page에서 사용자가 유효한 PIN을 입력하면 Syrup Pay에서 거래인증 결과를 가맹점 Client로 전달합니다. 가맹점 Client는 해당 값을 이용하여 가맹점 서버에게 거래 승인 요청을 해야 합니다. 
  * 가맹점 Server는 거래 승인 요청 API를 개발해야 합니다. (본 규격서에서 정의하지 않습니다.)
  * 가맹점 Client에서는 가맹점 서버로 부터 거래 인증 결과를 받을 때까지 적절한 UI표시를 해야 합니다. (ex, 결제 중입니다…Loading Page 노출)
-1. (Server) 가맹점 서버는 Syrup Pay에 거래승인 요청 API를 호출 하고 그 결과를  가맴점 Client에 전달합니다.
+
+6. (Server) 가맹점 서버는 Syrup Pay에 거래승인 요청 API를 호출 하고 그 결과를  가맴점 Client에 전달합니다.
  * 거래 승인 요청에 대한 응답을 받지 못한경우 (Timeout등 발생) 정상거래가 일어났는지 알 수 가 없으므로 해당 거래에 대해서는 반드시 거래 망취소 요청을 해야 합니다.
-1. (Client) 가맹점 Client는 거래 승인 결과에 따라 적절한 사용자 UI 를 구성합니다 . (결제 성공 또는 실패 UI)
+
+7. (Client) 가맹점 Client는 거래 승인 결과에 따라 적절한 사용자 UI 를 구성합니다 . (결제 성공 또는 실패 UI)
 
 ## 회원 가입
 Syrup Pay로 회원 가입만 별도로 수행하기 위해서는 다음과 같은 절차를 따르면 됩니다. 
 (Editor’s Note: 4.1의 결제 진행과정에서도 Syrup Pay회원이 아닌경우 회원가입을 수행할 수 있습니다. 따라서, 가망점에서 Syrup Pay 회원가입을 위한 별도의 링크를 제공할 때만 아래 내용을 개발하시면 됩니다.)
 
-1. Syrup Pay로 부터 가맹점 ID 및 Secret을 부여 받고 서버정보를 Syrup Pay에 전달합니다.
-1. (Server) 가맹점 Client에서 Syrup Pay결제시 요청하는 가맹점 Token 전달 API를 개발합니다.
-1. (Server)거래 인증을 위해 가맹점 거래인증 Token을 생성기능을 개발합니다.
+2. Syrup Pay로 부터 가맹점 ID 및 Secret을 부여 받고 서버정보를 Syrup Pay에 전달합니다.
+
+3. (Server) 가맹점 Client에서 Syrup Pay결제시 요청하는 가맹점 Token 전달 API를 개발합니다.
+
+4. (Server)거래 인증을 위해 가맹점 거래인증 Token을 생성기능을 개발합니다.
  * 가맹점 Token의 규격은 본 규격서에 기술되어 있습니다.
-1. (Client) 가맹점 서버로 부터 가맹점 oken을 넘겨받아 시럽페이 회원가입 요청 API를 호출합니다.
+
+5. (Client) 가맹점 서버로 부터 가맹점 oken을 넘겨받아 시럽페이 회원가입 요청 API를 호출합니다.
  * Syrup Pay의 회원가입 Page는 팝업 형태 또는 Page 전환형태로 띄울 수 있습니다. 일반적으로 PC환경에서는 팝업형태, Mobile에서는 Page 전환형태가 권장됩니다. 팝업형태의 API는 여기, Page 전환형태의 API는 여기를 참고 하세요.
-1. (Client, Server) Syrup Pay 회원가입에 대한 결과를 넘겨 받으면 Client에서는 적절한 UI(회원가입 완료 축하 Message 등)처리를 수행합니다.
+
+6. (Client, Server) Syrup Pay 회원가입에 대한 결과를 넘겨 받으면 Client에서는 적절한 UI(회원가입 완료 축하 Message 등)처리를 수행합니다.
 
 # Security Requirements
 해당 Interface에서 별도 정의하지 않는 한, Syrup Pay의 모든 요청 및 응답은 HTTPS 기반으로 수행하며 Syrup Pay 서버는 **보안 취약성이 있는 SSL Protocol을 허용하지 않고 TLS Protocol 만**을 허용합니다.
