@@ -48,7 +48,14 @@ Syrup Pay는 Web 기반의 Javascript Library 또는 Native SDK (Android, iOS)�
 Syrup Pay로 결제를 수행하기 위해 가맹점에서 수행해야될 Task는 다음과 같습니다.
 
 1. Syrup Pay로 부터 가맹점 ID 및 Secret을 부여 받고 서버정보를 Syrup Pay에 전달합니다.
-1. (Server) 가맹점 Client에서 Syrup Pay결제시 요청하는 가맹점 Token 전달 API를 개발합니다.
+ * 가맹점 ID : sample_id, 가맹점 Secret : WXpUuHbArT8G0aAyobieCQ4x9cxWH3cE
+1. (Server) 가맹점 Client에서 Syrup Pay 결제 시 요청하는 가맹점 Token 전달 API를 개발합니다.
+``` javascript
+// Javascript Sample
+function pay(token, returnUrl) {
+    skplanet.syruppay.getPaymentAuth(token, returnUrl, getPaymentAuthSuccessHandler, getPaymentAuthFailureHandler );
+}
+```
 1. (Server)거래 인증을 위해 가맹점 거래인증 Token을 생성기능을 개발합니다.
  * 가맹점 Token의 규격은 본 규격서에 기술되어 있습니다.
  * Syrup Pay와 Single-Sign-On 기능을 적용하려면 Syrup Pay 인증서버와 기 가입회원 확인 및 자격증명 발행요청 API를 개발하여 개맹점 사용자별 SSO Credential을 발급 받습니다.
