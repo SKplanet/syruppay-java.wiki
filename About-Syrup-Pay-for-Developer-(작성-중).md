@@ -51,8 +51,58 @@ Syrup Pay로 결제를 수행하기 위해 가맹점에서 수행해야될 Task�
  * 가맹점 ID : sample_id, 가맹점 Secret : WXpUuHbArT8G0aAyobieCQ4x9cxWH3cE
 
 2. (Server)거래 인증을 위해 가맹점 거래인증 Token을 생성합니다.
- * 가맹점 Token의 규격은 본 규격서에 기술되어 있습니다.
+ * 자세한 가맹점 Token 생성은 syruppay-token 라이브러리를 참조하시기 바랍니다.
  * Syrup Pay와 Single-Sign-On 기능을 적용하려면 Syrup Pay 인증서버와 기 가입회원 확인 및 자격증명 발행요청 API를 개발하여 개맹점 사용자별 SSO Credential을 발급 받습니다.
+
+개발 환경
+* Java 1.5 이상
+
+Gradle 빌드 시
+```groovy
+dependencies {
+     compile 'com.skplanet.syruppay:syruppay-token:1.2.30'
+}
+
+```
+
+Maven 빌드 시
+```xml
+<dependencies>
+	<dependency>
+		<groupId>com.skplanet.syruppay</groupId>
+		<artifactId>syruppay-token</artifactId>
+		<version>1.2.30</version>
+	</dependency>
+</dependencies>
+```
+
+SSO로 자동 로그인 후 결제가 가능한 토큰 생성
+```java
+String token = new SyrupPayTokenBuilder().of("가맹점 ID")
+                    .login() 
+                        .withMerchantUserId("가맹점의 회원 ID 또는 식별자")
+                        .extraId("핸드폰과 같이 회원 별 추가 ID 체계가 존재할 경우 입력") // Optional
+                        .withSsoCredential("발급 받은 SSO")
+                    .and()
+                    .pay()
+                        .withOrderIdOfMerchant("가맹점에서 관리하는 주문 ID")
+                        .withProductTitle("제품명")
+                        .withProductDetails(
+                            "http://deal.11st.co.kr/product/SellerProductDetail.tmall?method=getSellerProductDetail&prdNo=1122841340",
+                            "http://deal.11st.co.kr/product/SellerProductDetail.tmall?method=getSellerProductDetail&prdNo=1265508741"
+                            )
+                        .withLanguageForDisplay(PayConfigurer.Language.KO)
+                        .withAmount(50000)
+                        .withCurrency(PayConfigurer.Currency.KRW)
+                        .withShippingAddress(new PayConfigurer.ShippingAddress("137-332", "서초구 잠원동 하나아파트", "1동 1호", "서울", "", "kr"))
+                        .withDeliveryPhoneNumber("01011112222")
+                        .withDeliveryName("배송 수신자")
+                        .withInstallmentPerCardInformation(new PayConfigurer.CardInstallmentInformation("카드구분 코드", "할부정보. ex. NN1;NN2;YY3;YY4;YY5;NH6"))
+                        .withBsAbleToExchangeToCash(false)
+                        .withPayableRuleWithCard(PayConfigurer.PayableLocaleRule.ONLY_ALLOWED_KOR)
+                    .and()
+                    .generateTokenBy("가맹점에게 전달한 비밀키");
+```
 
 3. (Client) 가맹점 서버로 부터 가맹점 거래인증 Token을 넘겨받아 시럽페이 거래인증 요청 API를 호출하여 Syrup Pay 결제 Page를 띄웁니다.
  * Syrup Pay의 결제 Page는 팝업 형태 또는 Page 전환형태로 띄울 수 있습니다. 일반적으로 PC환경에서는 팝업형태, Mobile에서는 Page 전환형태가 권장됩니다. 
@@ -71,7 +121,7 @@ function pay(token, returnUrl) {
 
 4. (Client, Server) Syrup Pay 결제 Page에서 사용자가 유효한 PIN을 입력하면 Syrup Pay에서 거래인증 결과를 가맹점 Client로 전달합니다. 가맹점 Client는 해당 값을 이용하여 가맹점 서버에게 거래 승인 요청을 해야 합니다. 
  * 가맹점 Server는 거래 승인 요청 API를 개발해야 합니다. (본 규격서에서 정의하지 않습니다.)
- * 가맹점 Client에서는 가맹점 서버로 부터 거래 인증 결과를 받을 때까지 적절한 UI표시를 해야 합니다. (ex, 결제 중입니다…Loading Page 노출)
+ * 가맹점 Client에서는 가맹점 서버로 부터 거래 인증 결과를 받을 때까지 적절한 UI 표시를 해야 합니다. (ex, 결제 중입니다…Loading Page 노출)
 
 6. (Server) 가맹점 서버는 Syrup Pay에 거래승인 요청 API를 호출 하고 그 결과를  가맴점 Client에 전달합니다.
  * 거래 승인 요청에 대한 응답을 받지 못한경우 (Timeout등 발생) 정상거래가 일어났는지 알 수 가 없으므로 해당 거래에 대해서는 반드시 거래 망취소 요청을 해야 합니다.
