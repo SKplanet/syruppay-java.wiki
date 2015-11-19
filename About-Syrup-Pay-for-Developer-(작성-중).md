@@ -23,7 +23,7 @@ Syrup Pay의 실행 구조와 workflow를 간단하게 설명합니다.
 ## Case1) 가맹점이 Syrup Pay의 자동로그인 기능을 기능을 이용할 경우,
 가맹점이 자체 회원 체계를 보유하고 있다면 Syrup Pay와 Single-Sign-On 기능을 이용할 수 있 구조는 다음과 같습니다. 
 
-[Image1]
+![가맹점이 Syrup Pay의 자동로그인 기능을 이용할 경우](https://raw.githubusercontent.com/skplanet/syruppay-java/release/1.3/doc/images/syrup_pay_case1.png)
 
 시럽페이는 결제시 가맹점과 거래인증및 거래승인 단계를 거쳐 결제를 진행합니다. 
 ### Step1) 거래인증 (1-1, 1-2 단계)
@@ -38,7 +38,8 @@ Syrup Pay의 실행 구조와 workflow를 간단하게 설명합니다.
 
 ## Case2) 가맹점과 Syrup Pay간의 자동로그인 기능이 필요 없는경우,
 위의 경우와 동일하지만 거래인증 단계에서 Syrup Pay와 연동할 필요가 없기 때문에 아래와 같이  1-2단계가 생략 됩니다.
-[Image2]
+
+![가맹점과 Syrup Pay간의 자동로그인 기능이 필요 없는 경우](https://raw.githubusercontent.com/skplanet/syruppay-java/release/1.3/doc/images/syrup_pay_case2.png)
 
 # Getting Started
 Syrup Pay는 Web 기반의 Javascript Library 또는 Native SDK (Android, iOS)모두를 기본 제공합니다. Web 기반 연동일 경우 아래 내용을 참고하여 개발을 진행하면 됩니다. Native SDK 기반도 아래 Step과 동일하나  Client API를 호출하는 부분만 다릅니다. Native SDK 기반 연동 내용은 여기를 참고 하시면 됩니다.
